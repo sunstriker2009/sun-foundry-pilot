@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/madp/0.1/agent.schema.json",
+  "title": "MADP 0.1 agent",
+  "type": "object",
+  "properties": {
+    "protocolVersion": {
+      "$ref": "common.schema.json#/$defs/version"
+    },
+    "id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "label": {
+      "type": "string",
+      "minLength": 1
+    },
+    "trustDomain": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "capabilities": {
+      "type": "object",
+      "properties": {
+        "repository.read": {
+          "enum": [
+            "supported",
+            "unsupported",
+            "unknown"
+          ]
+        },
+        "repository.propose": {
+          "enum": [
+            "supported",
+            "unsupported",
+            "unknown"
+          ]
+        },
+        "repository.publish": {
+          "enum": [
+            "supported",
+            "unsupported",
+            "unknown"
+          ]
+        },
+        "shell.execute": {
+          "enum": [
+            "supported",
+            "unsupported",
+            "unknown"
+          ]
+        },
+        "build.execute": {
+          "enum": [
+            "supported",
+            "unsupported",
+            "unknown"
+          ]
+        },
+        "test.execute": {
+          "enum": [
+            "supported",
+            "unsupported",
+            "unknown"
+          ]
+        },
+        "ci.inspect": {
+          "enum": [
+            "supported",
+            "unsupported",
+            "unknown"
+          ]
+        },
+        "review.perform": {
+          "enum": [
+            "supported",
+            "unsupported",
+            "unknown"
+          ]
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "required": [
+    "protocolVersion",
+    "id",
+    "label",
+    "trustDomain",
+    "capabilities"
+  ],
+  "additionalProperties": true
+}

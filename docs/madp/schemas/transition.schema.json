@@ -1,0 +1,143 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/madp/0.1/transition.schema.json",
+  "title": "MADP 0.1 transition",
+  "type": "object",
+  "properties": {
+    "protocolVersion": {
+      "$ref": "common.schema.json#/$defs/version"
+    },
+    "id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "taskId": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "expectedRevision": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "action": {
+      "enum": [
+        "create",
+        "claim",
+        "start",
+        "block",
+        "resume",
+        "offer",
+        "accept",
+        "decline",
+        "withdraw",
+        "ready",
+        "revise",
+        "release",
+        "complete",
+        "cancel",
+        "reopen",
+        "change-scope",
+        "checkpoint",
+        "record-evidence"
+      ]
+    },
+    "actor": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "authorityCommit": {
+      "$ref": "common.schema.json#/$defs/commit"
+    },
+    "handoffId": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "protocolVersion",
+    "id",
+    "taskId",
+    "expectedRevision",
+    "action",
+    "actor",
+    "authorityCommit"
+  ],
+  "additionalProperties": true,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "action": {
+            "enum": [
+              "create"
+            ]
+          }
+        },
+        "required": [
+          "action"
+        ]
+      },
+      "then": {
+        "properties": {
+          "expectedRevision": {
+            "const": 0
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "expectedRevision": {
+            "minimum": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "action": {
+            "enum": [
+              "offer",
+              "accept",
+              "decline",
+              "withdraw"
+            ]
+          }
+        },
+        "required": [
+          "action"
+        ]
+      },
+      "then": {
+        "required": [
+          "handoffId"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "action": {
+            "enum": [
+              "block",
+              "resume",
+              "release",
+              "cancel",
+              "reopen",
+              "change-scope",
+              "revise"
+            ]
+          }
+        },
+        "required": [
+          "action"
+        ]
+      },
+      "then": {
+        "required": [
+          "reason"
+        ]
+      }
+    }
+  ]
+}

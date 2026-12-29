@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/madp/0.1/manifest.schema.json",
+  "title": "MADP 0.1 manifest",
+  "type": "object",
+  "properties": {
+    "protocolVersion": {
+      "$ref": "common.schema.json#/$defs/version"
+    },
+    "profile": {
+      "const": "github-pr/0.1"
+    },
+    "projectId": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "trustDomain": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "authorityRef": {
+      "type": "string",
+      "pattern": "^refs/heads/[A-Za-z0-9._/-]+$(?![\\s\\S])"
+    },
+    "policyRefs": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/path"
+      },
+      "uniqueItems": true
+    },
+    "contextRefs": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/path"
+      },
+      "uniqueItems": true
+    },
+    "scopeComparison": {
+      "const": "portable-ascii-insensitive"
+    },
+    "requiredExtensions": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/id"
+      },
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "protocolVersion",
+    "profile",
+    "projectId",
+    "trustDomain",
+    "authorityRef",
+    "policyRefs",
+    "contextRefs",
+    "scopeComparison",
+    "requiredExtensions"
+  ],
+  "additionalProperties": true
+}

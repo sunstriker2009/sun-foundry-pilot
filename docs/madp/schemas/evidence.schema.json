@@ -1,0 +1,141 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/madp/0.1/evidence.schema.json",
+  "title": "MADP 0.1 evidence",
+  "type": "object",
+  "properties": {
+    "protocolVersion": {
+      "$ref": "common.schema.json#/$defs/version"
+    },
+    "id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "taskId": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "subject": {
+      "type": "object",
+      "properties": {
+        "repositoryId": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "commit": {
+          "$ref": "common.schema.json#/$defs/commit"
+        },
+        "tree": {
+          "$ref": "common.schema.json#/$defs/commit"
+        },
+        "integrationBase": {
+          "$ref": "common.schema.json#/$defs/commit"
+        },
+        "pullRequest": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "checkRunRef": {
+          "type": "string",
+          "minLength": 1
+        },
+        "gateId": {
+          "$ref": "common.schema.json#/$defs/id"
+        }
+      },
+      "required": [
+        "repositoryId",
+        "commit"
+      ],
+      "additionalProperties": true
+    },
+    "check": {
+      "type": "string",
+      "minLength": 1
+    },
+    "result": {
+      "enum": [
+        "passed",
+        "failed",
+        "not-run",
+        "unsupported"
+      ]
+    },
+    "provenance": {
+      "type": "object",
+      "properties": {
+        "agentId": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "environmentClass": {
+          "enum": [
+            "local",
+            "repository-only",
+            "ci",
+            "remote",
+            "other"
+          ]
+        },
+        "kind": {
+          "$ref": "common.schema.json#/$defs/provenanceKind"
+        },
+        "reference": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "agentId",
+        "environmentClass",
+        "kind"
+      ],
+      "additionalProperties": true
+    },
+    "observedAt": {
+      "$ref": "common.schema.json#/$defs/timestamp"
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "supersedes": {
+      "$ref": "common.schema.json#/$defs/id"
+    }
+  },
+  "required": [
+    "protocolVersion",
+    "id",
+    "taskId",
+    "subject",
+    "check",
+    "result",
+    "provenance",
+    "observedAt",
+    "limitations"
+  ],
+  "additionalProperties": true,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "provenance": {
+            "properties": {
+              "kind": {
+                "const": "repository-check"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "provenance": {
+            "required": [
+              "reference"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}
