@@ -1,0 +1,263 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/madp/0.1/task.schema.json",
+  "title": "MADP 0.1 task",
+  "type": "object",
+  "properties": {
+    "protocolVersion": {
+      "$ref": "common.schema.json#/$defs/version"
+    },
+    "id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "objective": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "$ref": "common.schema.json#/$defs/state"
+    },
+    "owner": {
+      "anyOf": [
+        {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "writeScope": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/scope"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "acceptanceCriteria": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "requiredCapabilities": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/capability"
+      },
+      "uniqueItems": true
+    },
+    "baseCommit": {
+      "$ref": "common.schema.json#/$defs/commit"
+    },
+    "activeHandoffId": {
+      "anyOf": [
+        {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "priorStatus": {
+      "$ref": "common.schema.json#/$defs/priorState"
+    },
+    "checkpoint": {
+      "$ref": "common.schema.json#/$defs/checkpoint"
+    },
+    "externalTaskRefs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "requiredGates": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/gate"
+      }
+    },
+    "decisionRefs": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/path"
+      },
+      "uniqueItems": true
+    },
+    "evidenceRefs": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/id"
+      },
+      "uniqueItems": true
+    },
+    "updatedAt": {
+      "$ref": "common.schema.json#/$defs/timestamp"
+    },
+    "blockedReason": {
+      "type": "string",
+      "minLength": 1
+    },
+    "integration": {
+      "$ref": "common.schema.json#/$defs/integration"
+    }
+  },
+  "required": [
+    "protocolVersion",
+    "id",
+    "revision",
+    "title",
+    "objective",
+    "status",
+    "owner",
+    "writeScope",
+    "acceptanceCriteria",
+    "requiredCapabilities",
+    "baseCommit",
+    "activeHandoffId"
+  ],
+  "additionalProperties": true,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "claimed",
+              "in-progress",
+              "blocked",
+              "handoff-pending",
+              "review-ready"
+            ]
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "owner": {
+            "$ref": "common.schema.json#/$defs/id"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "owner": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "handoff-pending"
+            ]
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "priorStatus",
+          "checkpoint"
+        ],
+        "properties": {
+          "activeHandoffId": {
+            "$ref": "common.schema.json#/$defs/id"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "activeHandoffId": {
+            "type": "null"
+          }
+        },
+        "not": {
+          "required": [
+            "priorStatus"
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "blocked"
+            ]
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "blockedReason"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "review-ready"
+            ]
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "checkpoint",
+          "evidenceRefs"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "completed"
+            ]
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "integration",
+          "evidenceRefs"
+        ]
+      }
+    }
+  ]
+}

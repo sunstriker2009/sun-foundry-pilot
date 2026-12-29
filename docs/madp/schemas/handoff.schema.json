@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/madp/0.1/handoff.schema.json",
+  "title": "MADP 0.1 handoff",
+  "type": "object",
+  "properties": {
+    "protocolVersion": {
+      "$ref": "common.schema.json#/$defs/version"
+    },
+    "id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "taskId": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "offerRevision": {
+      "type": "integer",
+      "minimum": 2
+    },
+    "from": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "to": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "checkpoint": {
+      "$ref": "common.schema.json#/$defs/checkpoint"
+    },
+    "completedWork": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "remainingWork": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "blockers": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "decisionRefs": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/path"
+      },
+      "uniqueItems": true
+    },
+    "evidenceRefs": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/id"
+      },
+      "uniqueItems": true
+    },
+    "nextAction": {
+      "type": "string",
+      "minLength": 1
+    },
+    "createdAt": {
+      "$ref": "common.schema.json#/$defs/timestamp"
+    }
+  },
+  "required": [
+    "protocolVersion",
+    "id",
+    "taskId",
+    "offerRevision",
+    "from",
+    "to",
+    "checkpoint",
+    "completedWork",
+    "remainingWork",
+    "blockers",
+    "decisionRefs",
+    "evidenceRefs",
+    "nextAction",
+    "createdAt"
+  ],
+  "additionalProperties": true
+}

@@ -1,0 +1,18 @@
+{
+  "protocolVersion": "0.1.0",
+  "profile": "github-pr/0.1",
+  "projectId": "sun-foundry-pilot",
+  "trustDomain": "sun-personal-public-pilot",
+  "authorityRef": "refs/heads/main",
+  "policyRefs": [
+    "AGENTS.md",
+    "docs/REPOSITORY-SETUP.md",
+    "docs/madp/PILOT.md"
+  ],
+  "contextRefs": [
+    "README.md",
+    "docs/madp/spec/SPECIFICATION.md"
+  ],
+  "scopeComparison": "portable-ascii-insensitive",
+  "requiredExtensions": []
+}
